@@ -1,3 +1,10 @@
+# Pigeon (RDMO project values) -> maDMP 1.2 — linkml-map transformer spec.
+#
+# Consolidated (2026-12-04) from the iteration history of this directory:
+#   v2dmp_v01.yaml -> v2dmp_v02.yaml -> v2dmp_v03.yaml -> v2dmp.yaml
+#   -> project_values_to_madmp_metamap.yaml ("merge all logic" variant, final).
+# This file is the metamap variant; the earlier iterations only dropped or
+# commented-out derivations (see git history under _pigeon/).
 class_derivations:
   # Merge all logic into one 'DMPData' derivation block
   DMPData:
