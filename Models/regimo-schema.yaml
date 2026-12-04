@@ -2,17 +2,30 @@ id: https://w3id.org/edo/schemas/internal-format
 name: edo-internal-format-schema
 title: EDO Internal Format Schema
 description: >
-  The EDO intermediate format (card CF1-006, spec
-  `../internal-format/04_P04_S04_internal-format-spec.md` v0.2): the pivot
-  between the sources (DMP via RDMO, SMS) and the targets (RO-Crate /
-  JSON-LD / RDF-star graph, OEP). JSON-LD-compatible; class and slot
-  `mappings` fix the vocabulary IRIs (decision deferred from CF1-006 §6).
+  The regimo interlingua (formerly "EDO intermediate format", card CF1-006,
+  spec `Docs/internal-format-spec.md` v0.2): the pivot between the sources
+  (DMP via RDMO, SMS) and the targets (RO-Crate / JSON-LD / RDF-star graph,
+  OEP). JSON-LD-compatible; class and slot `mappings` fix the vocabulary
+  IRIs (decision deferred from CF1-006 §6).
+
+  PID-graph alignment (2026-12-04): the node types, PID schemes and edge
+  semantics follow the PID Graph Schema & Metadata Architecture for Energy
+  Research Artefacts (`core/docs/energy_research_pid_graph_schema_metadata_design.md`)
+  — DataCite 4.5+, W3C PROV-O, DCAT-AP. Additive extensions: Software,
+  Publication, Organization, VocabularyTerm, PhysicalSample node types;
+  PID schemes (RAiD, SWHID, IGSN, ORCID, ROR); provenance/version edges
+  (is_derived_from, is_new_version_of, conforms_to, affiliated_with,
+  operated_by). Source-driven classes/slots keep their CF2-00x names.
 prefixes:
   linkml: https://w3id.org/linkml/
-  edo: https://w3id.org/edo/terms/
+  edo: https://schema.iai.kit.edu/edo/terms/
   dcterms: http://purl.org/dc/terms/
   dcat: http://www.w3.org/ns/dcat#
   foaf: http://xmlns.com/foaf/0.1/
+  org: http://www.w3.org/ns/org#
+  skos: http://www.w3.org/2004/02/skos/core#
+  cito: http://purl.org/spar/cito/
+  sdo: https://schema.org/
   prov: http://www.w3.org/ns/prov#
   time: http://www.w3.org/2006/time#
   sosa: http://www.w3.org/ns/sosa/
@@ -45,12 +58,13 @@ classes:
       - has_dataset
 
   Person:
-    description: A person; contact or contributor agent.
+    description: A person; contact or contributor agent. PID scheme ORCID (see identifier).
     class_uri: foaf:Person
     slots:
       - name
       - mbox
       - identifier
+      - affiliated_with
 
   Contribution:
     description: Person + role (RDA maDMP contributor-type CV; free-text role_template translation happens in CF2-003).
@@ -70,8 +84,20 @@ classes:
       - currency
 
   Funder:
-    description: Funding organisation (e.g. Helmholtz Metadata Collaboration); fed by maDMP `dmp/funding/funder`.
+    description: Funding organisation (e.g. Helmholtz Metadata Collaboration); fed by maDMP `dmp/funding/funder`. Specialisation of Organization with ROR/fundref identifier.
     class_uri: edo:Funder
+    slots:
+      - name
+      - identifier
+
+  Organization:
+    description: >
+      Research centre, university, grid operator, funding agency — PID scheme
+      ROR (PID-graph doc §2). Generalisation of Funder/Host; also the
+      operator of instruments (operatedBy edge).
+    class_uri: foaf:Organization
+    mappings:
+      - prov:Organization
     slots:
       - name
       - identifier
@@ -99,19 +125,25 @@ classes:
       - interval_end
 
   Dataset:
-    description: EDO dataset level, fed by maDMP `dmp/dataset`.
+    description: EDO dataset level, fed by maDMP `dmp/dataset`. PID scheme DOI (DataCite) / Handle (PID-graph doc §5.1).
     class_uri: dcat:Dataset
     slots:
       - title
       - description
       - issued
+      - version
       - dataset_type
       - keyword
       - personal_data
       - sensitive_data
       - quality_assurance
       - preservation_statement
+      - temporal_coverage
+      - spatial_coverage
       - identifier
+      - is_derived_from
+      - is_new_version_of
+      - conforms_to
       - has_distribution
       - observes
       - was_generated_by
@@ -162,15 +194,17 @@ classes:
       - url
 
   Sensor:
-    description: Instrument, fed by the SMS device record.
+    description: Instrument, fed by the SMS device record. PID scheme PIDINST (DataCite DOI / ePIC, PID-graph doc §5.3).
     class_uri: sosa:Sensor
     slots:
       - title
       - model
       - manufacturer
+      - serial_number
       - sensor_type
       - identifier
       - observes
+      - operated_by
 
   MeasuredProperty:
     description: Measured quantity of a sensor, fed by the SMS device property. CV URIs are reused verbatim from the SMS CV.
@@ -204,6 +238,55 @@ classes:
     slots:
       - sampling_interval
       - sampling_media
+
+  Software:
+    description: >
+      Energy system model, orchestrator, solver, ETL pipeline — versioned
+      release DOI or SWHID (PID-graph doc §5.2). Provenance target of
+      dataset is_generated_by edges.
+    class_uri: edo:Software
+    mappings:
+      - prov:SoftwareAgent
+    slots:
+      - name
+      - identifier
+      - concept_pid
+      - version
+      - repository_url
+      - programming_language
+
+  Publication:
+    description: Peer-reviewed article, technical report, deliverable — DOI (PID-graph doc §2).
+    class_uri: edo:Publication
+    mappings:
+      - dcterms:BibliographicResource
+    slots:
+      - title
+      - identifier
+      - issued
+      - cites
+
+  VocabularyTerm:
+    description: >
+      Controlled term, unit, energy carrier, technology classification —
+      persistent IRI (HMC PIDA PURL / w3id, PID-graph doc §5.4). Targets of
+      the annotated_with / conforms_to edges.
+    class_uri: skos:Concept
+    slots:
+      - pid
+      - pref_label
+      - notation
+      - exact_match
+      - scheme_pid
+
+  PhysicalSample:
+    description: >
+      Battery cell, electrode, catalyst batch, rock/reservoir core — IGSN ID
+      (PID-graph doc §2). Reserved node type; no EDO source feeds it yet.
+    class_uri: edo:PhysicalSample
+    slots:
+      - identifier
+      - has_material_type
 
 slots:
 
@@ -263,6 +346,7 @@ slots:
       - dcterms:type
     range: IdentifierTypeEnum
     required: true
+    description: maDMP identifier-type CV extended with the PID-graph schemes (raid, swhid, igsn, orcid, ror).
 
   has_contact:
     aliases: [contact]
@@ -333,6 +417,41 @@ slots:
     range: boolean
   sensitive_data:
     range: boolean
+  version:
+    mappings:
+      - dcterms:hasVersion
+    range: string
+    description: Semantic version or timestamp snapshot of the dataset/software (PID-graph doc §5.1/§5.2).
+  temporal_coverage:
+    mappings:
+      - dcterms:temporal
+    range: Interval
+    inlined: true
+    description: Dataset temporal coverage (PID-graph doc §5.1 temporalCoverage {start,end}); overlaps realized_as → MeasurementSeries.interval.
+  spatial_coverage:
+    mappings:
+      - dcterms:spatial
+    range: string
+    description: GeoJSON bounding box or NUTS region code (PID-graph doc §5.1 spatialCoverage).
+  is_derived_from:
+    mappings:
+      - prov:wasDerivedFrom
+    range: Dataset
+    multivalued: true
+    inlined: false
+    description: Computational provenance edge Dataset→Dataset (DataCite IsDerivedFrom; PID-graph doc §4).
+  is_new_version_of:
+    mappings:
+      - dcterms:isVersionOf
+    range: uriorcurie
+    description: Concept-vs-version PID separation (PID-graph doc §6.2) — URI of the previous version.
+  conforms_to:
+    mappings:
+      - dcterms:conformsTo
+    range: VocabularyTerm
+    multivalued: true
+    inlined: false
+    description: Semantic annotation edge Dataset/Instrument→VocabularyTerm (PID-graph doc §4 annotatedWith).
   quality_assurance:
     range: string
     multivalued: true
@@ -403,6 +522,17 @@ slots:
     range: string
   manufacturer:
     range: string
+  serial_number:
+    mappings:
+      - edo:serialNumber
+    range: string
+    description: Physical serial number of the instrument (PID-graph doc §5.3).
+  operated_by:
+    mappings:
+      - edo:operatedBy
+    range: Organization
+    inlined: true
+    description: Organisation operating the instrument (PID-graph doc §3.1 operatedBy edge).
 
   measured_quantity:
     mappings:
@@ -491,10 +621,64 @@ slots:
     range: string
     description: Where the interval came from while gap register #16 is open (manual / ELN / future catalog question).
 
+  affiliated_with:
+    mappings:
+      - org:memberOf
+    range: Organization
+    inlined: true
+    description: Person→Organisation affiliation (PID-graph doc §4 affiliatedWith).
+  concept_pid:
+    range: uriorcurie
+    description: Concept DOI grouping all versions of a software (PID-graph doc §5.2/§6.2).
+  repository_url:
+    mappings:
+      - sdo:codeRepository
+    range: uriorcurie
+  programming_language:
+    mappings:
+      - sdo:programmingLanguage
+    range: string
+    multivalued: true
+  cites:
+    mappings:
+      - cito:cites
+    range: uriorcurie
+    multivalued: true
+    description: URI of the cited dataset/software (PID-graph doc §3.1 dissemination edges).
+  pid:
+    range: uriorcurie
+    description: Canonical persistent IRI of the term (primary key in the PID graph).
+  pref_label:
+    mappings:
+      - skos:prefLabel
+    range: string
+  notation:
+    mappings:
+      - skos:notation
+    range: string
+    description: Short code or symbol (e.g. unit symbol "MWh").
+  exact_match:
+    mappings:
+      - skos:exactMatch
+    range: uriorcurie
+    multivalued: true
+    description: Cross-walks to external ontologies (OEO, QUDT, IEC CIM).
+  scheme_pid:
+    mappings:
+      - skos:inScheme
+    range: uriorcurie
+    description: Base vocabulary PURL the term belongs to.
+  has_material_type:
+    mappings:
+      - edo:hasMaterialType
+    range: VocabularyTerm
+    inlined: false
+    description: Material/technology classification of the sample (PID-graph doc §3.1 hasMaterialType edge).
+
 enums:
 
   IdentifierTypeEnum:
-    description: maDMP identifier-type CV; same value set as the maDMP schema.
+    description: maDMP identifier-type CV, extended with the PID-graph PID schemes (PID-graph doc §2; DataCite 4.5+).
     permissible_values:
       doi:
       handle:
@@ -503,6 +687,16 @@ enums:
       fundref:
       url:
       urn:
+      raid:
+        description: RAiD — research activity identifier (projects, campaigns, work packages).
+      swhid:
+        description: Software Heritage persistent identifier (software versions).
+      igsn:
+        description: IGSN ID — physical samples.
+      orcid:
+        description: ORCID iD — persons.
+      ror:
+        description: ROR — organisations.
       other:
 
   DataAccessEnum:
