@@ -1,0 +1,1301 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix linkml: <https://w3id.org/linkml/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/edo/terms/edo-internal-format-schema> a linkml:SchemaDefinition ;
+    dcterms:license "https://creativecommons.org/publicdomain/zero/1.0/" ;
+    dcterms:title "EDO Internal Format Schema" ;
+    sh:declare [ sh:namespace "http://www.w3.org/ns/dcat#"^^xsd:anyURI ;
+            sh:prefix "dcat" ],
+        [ sh:namespace "https://w3id.org/linkml/"^^xsd:anyURI ;
+            sh:prefix "linkml" ],
+        [ sh:namespace "http://xmlns.com/foaf/0.1/"^^xsd:anyURI ;
+            sh:prefix "foaf" ],
+        [ sh:namespace "https://sms-cv.helmholtz.cloud/sms/cv/api/v1/"^^xsd:anyURI ;
+            sh:prefix "smscv" ],
+        [ sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ;
+            sh:prefix "dcterms" ],
+        [ sh:namespace "http://www.w3.org/ns/sosa/"^^xsd:anyURI ;
+            sh:prefix "sosa" ],
+        [ sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ;
+            sh:prefix "prov" ],
+        [ sh:namespace "http://www.w3.org/2006/time#"^^xsd:anyURI ;
+            sh:prefix "time" ],
+        [ sh:namespace "https://w3id.org/edo/terms/"^^xsd:anyURI ;
+            sh:prefix "edo" ],
+        [ sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ;
+            sh:prefix "xsd" ],
+        [ sh:namespace "http://www.w3.org/ns/csvw#"^^xsd:anyURI ;
+            sh:prefix "csvw" ] ;
+    linkml:classes <https://w3id.org/edo/terms/Column>,
+        <https://w3id.org/edo/terms/Contribution>,
+        <https://w3id.org/edo/terms/Cost>,
+        <https://w3id.org/edo/terms/Dataset>,
+        <https://w3id.org/edo/terms/Distribution>,
+        <https://w3id.org/edo/terms/Funder>,
+        <https://w3id.org/edo/terms/Funding>,
+        <https://w3id.org/edo/terms/Host>,
+        <https://w3id.org/edo/terms/Identifier>,
+        <https://w3id.org/edo/terms/Interval>,
+        <https://w3id.org/edo/terms/License>,
+        <https://w3id.org/edo/terms/MeasuredProperty>,
+        <https://w3id.org/edo/terms/MeasurementSeries>,
+        <https://w3id.org/edo/terms/Person>,
+        <https://w3id.org/edo/terms/Project>,
+        <https://w3id.org/edo/terms/SamplingPlan>,
+        <https://w3id.org/edo/terms/Sensor> ;
+    linkml:default_prefix "edo" ;
+    linkml:default_range <https://w3id.org/edo/terms/string> ;
+    linkml:description """The EDO intermediate format (card CF1-006, spec `../internal-format/04_P04_S04_internal-format-spec.md` v0.2): the pivot between the sources (DMP via RDMO, SMS) and the targets (RO-Crate / JSON-LD / RDF-star graph, OEP). JSON-LD-compatible; class and slot `mappings` fix the vocabulary IRIs (decision deferred from CF1-006 §6).
+""" ;
+    linkml:enums <https://w3id.org/edo/terms/CertificationEnum>,
+        <https://w3id.org/edo/terms/ContributorTypeEnum>,
+        <https://w3id.org/edo/terms/DataAccessEnum>,
+        <https://w3id.org/edo/terms/IdentifierTypeEnum> ;
+    linkml:generation_date "2026-12-04T18:59:26"^^xsd:dateTime ;
+    linkml:id "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:imports "linkml:types"^^xsd:anyURI ;
+    linkml:metamodel_version "1.11.0" ;
+    linkml:slots <https://w3id.org/edo/terms/access_url>,
+        <https://w3id.org/edo/terms/accuracy>,
+        <https://w3id.org/edo/terms/agent>,
+        <https://w3id.org/edo/terms/aggregation_type>,
+        <https://w3id.org/edo/terms/certified_with>,
+        <https://w3id.org/edo/terms/column_datatype>,
+        <https://w3id.org/edo/terms/column_description>,
+        <https://w3id.org/edo/terms/column_name>,
+        <https://w3id.org/edo/terms/column_unit>,
+        <https://w3id.org/edo/terms/compartment>,
+        <https://w3id.org/edo/terms/currency>,
+        <https://w3id.org/edo/terms/data_access>,
+        <https://w3id.org/edo/terms/dataset_type>,
+        <https://w3id.org/edo/terms/description>,
+        <https://w3id.org/edo/terms/dmp_id>,
+        <https://w3id.org/edo/terms/format>,
+        <https://w3id.org/edo/terms/funder>,
+        <https://w3id.org/edo/terms/funding_status>,
+        <https://w3id.org/edo/terms/grant_id>,
+        <https://w3id.org/edo/terms/has_column>,
+        <https://w3id.org/edo/terms/has_contact>,
+        <https://w3id.org/edo/terms/has_contribution>,
+        <https://w3id.org/edo/terms/has_cost>,
+        <https://w3id.org/edo/terms/has_dataset>,
+        <https://w3id.org/edo/terms/has_distribution>,
+        <https://w3id.org/edo/terms/has_funding>,
+        <https://w3id.org/edo/terms/has_sampling_plan>,
+        <https://w3id.org/edo/terms/hosted_by>,
+        <https://w3id.org/edo/terms/identifier>,
+        <https://w3id.org/edo/terms/identifier_type>,
+        <https://w3id.org/edo/terms/identifier_value>,
+        <https://w3id.org/edo/terms/interval>,
+        <https://w3id.org/edo/terms/interval_begin>,
+        <https://w3id.org/edo/terms/interval_end>,
+        <https://w3id.org/edo/terms/issued>,
+        <https://w3id.org/edo/terms/keyword>,
+        <https://w3id.org/edo/terms/language>,
+        <https://w3id.org/edo/terms/license>,
+        <https://w3id.org/edo/terms/license_start_date>,
+        <https://w3id.org/edo/terms/license_uri>,
+        <https://w3id.org/edo/terms/manufacturer>,
+        <https://w3id.org/edo/terms/mbox>,
+        <https://w3id.org/edo/terms/measured_quantity>,
+        <https://w3id.org/edo/terms/measured_quantity_name>,
+        <https://w3id.org/edo/terms/measuring_range_max>,
+        <https://w3id.org/edo/terms/measuring_range_min>,
+        <https://w3id.org/edo/terms/model>,
+        <https://w3id.org/edo/terms/name>,
+        <https://w3id.org/edo/terms/nullable>,
+        <https://w3id.org/edo/terms/observes>,
+        <https://w3id.org/edo/terms/personal_data>,
+        <https://w3id.org/edo/terms/pid_system>,
+        <https://w3id.org/edo/terms/preservation_statement>,
+        <https://w3id.org/edo/terms/quality_assurance>,
+        <https://w3id.org/edo/terms/realized_as>,
+        <https://w3id.org/edo/terms/resolution>,
+        <https://w3id.org/edo/terms/role>,
+        <https://w3id.org/edo/terms/sampling_interval>,
+        <https://w3id.org/edo/terms/sampling_interval_source>,
+        <https://w3id.org/edo/terms/sampling_media>,
+        <https://w3id.org/edo/terms/sensitive_data>,
+        <https://w3id.org/edo/terms/sensor_type>,
+        <https://w3id.org/edo/terms/title>,
+        <https://w3id.org/edo/terms/unit>,
+        <https://w3id.org/edo/terms/url>,
+        <https://w3id.org/edo/terms/value>,
+        <https://w3id.org/edo/terms/was_generated_by> ;
+    linkml:source_file "regimo-schema.yaml" ;
+    linkml:source_file_date "2026-12-04T18:20:19"^^xsd:dateTime ;
+    linkml:source_file_size 13706 ;
+    linkml:types <https://w3id.org/edo/terms/boolean>,
+        <https://w3id.org/edo/terms/curie>,
+        <https://w3id.org/edo/terms/date>,
+        <https://w3id.org/edo/terms/date_or_datetime>,
+        <https://w3id.org/edo/terms/datetime>,
+        <https://w3id.org/edo/terms/decimal>,
+        <https://w3id.org/edo/terms/double>,
+        <https://w3id.org/edo/terms/float>,
+        <https://w3id.org/edo/terms/integer>,
+        <https://w3id.org/edo/terms/jsonpath>,
+        <https://w3id.org/edo/terms/jsonpointer>,
+        <https://w3id.org/edo/terms/ncname>,
+        <https://w3id.org/edo/terms/nodeidentifier>,
+        <https://w3id.org/edo/terms/objectidentifier>,
+        <https://w3id.org/edo/terms/sparqlpath>,
+        <https://w3id.org/edo/terms/string>,
+        <https://w3id.org/edo/terms/time>,
+        <https://w3id.org/edo/terms/uri>,
+        <https://w3id.org/edo/terms/uriorcurie> .
+
+<https://w3id.org/edo/terms/curie> a linkml:TypeDefinition ;
+    dcterms:conformsTo "https://www.w3.org/TR/curie/" ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"curie\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    skos:note "in RDF serializations this MUST be expanded to a URI",
+        "in non-RDF serializations MAY be serialized as the compact representation" ;
+    linkml:base "Curie" ;
+    linkml:definition_uri "https://w3id.org/linkml/Curie"^^xsd:anyURI ;
+    linkml:description "a compact URI" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#string"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/date_or_datetime> a linkml:TypeDefinition ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"date_or_datetime\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "str" ;
+    linkml:definition_uri "https://w3id.org/linkml/DateOrDatetime"^^xsd:anyURI ;
+    linkml:description "Either a date or a datetime" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "https://w3id.org/linkml/DateOrDatetime"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/datetime> a linkml:TypeDefinition ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"datetime\"." ;
+    skos:exactMatch "schema:DateTime"^^xsd:anyURI ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "XSDDateTime" ;
+    linkml:definition_uri "https://w3id.org/linkml/Datetime"^^xsd:anyURI ;
+    linkml:description "The combination of a date and time" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#dateTime"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/double> a linkml:TypeDefinition ;
+    skos:closeMatch "schema:Float"^^xsd:anyURI ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"double\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "float" ;
+    linkml:definition_uri "https://w3id.org/linkml/Double"^^xsd:anyURI ;
+    linkml:description "A real number that conforms to the xsd:double specification" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#double"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/float> a linkml:TypeDefinition ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"float\"." ;
+    skos:exactMatch "schema:Float"^^xsd:anyURI ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "float" ;
+    linkml:definition_uri "https://w3id.org/linkml/Float"^^xsd:anyURI ;
+    linkml:description "A real number that conforms to the xsd:float specification" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#float"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/integer> a linkml:TypeDefinition ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"integer\"." ;
+    skos:exactMatch "schema:Integer"^^xsd:anyURI ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "int" ;
+    linkml:definition_uri "https://w3id.org/linkml/Integer"^^xsd:anyURI ;
+    linkml:description "An integer" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#integer"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/jsonpath> a linkml:TypeDefinition ;
+    dcterms:conformsTo "https://www.ietf.org/archive/id/draft-goessner-dispatch-jsonpath-00.html" ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"jsonpath\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "str" ;
+    linkml:definition_uri "https://w3id.org/linkml/Jsonpath"^^xsd:anyURI ;
+    linkml:description "A string encoding a JSON Path. The value of the string MUST conform to JSON Point syntax and SHOULD dereference to zero or more valid objects within the current instance document when encoded in tree form." ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#string"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/jsonpointer> a linkml:TypeDefinition ;
+    dcterms:conformsTo "https://datatracker.ietf.org/doc/html/rfc6901" ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"jsonpointer\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "str" ;
+    linkml:definition_uri "https://w3id.org/linkml/Jsonpointer"^^xsd:anyURI ;
+    linkml:description "A string encoding a JSON Pointer. The value of the string MUST conform to JSON Point syntax and SHOULD dereference to a valid object within the current instance document when encoded in tree form." ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#string"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/ncname> a linkml:TypeDefinition ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"ncname\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "NCName" ;
+    linkml:definition_uri "https://w3id.org/linkml/Ncname"^^xsd:anyURI ;
+    linkml:description "Prefix part of CURIE" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#string"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/nodeidentifier> a linkml:TypeDefinition ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"nodeidentifier\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "NodeIdentifier" ;
+    linkml:definition_uri "https://w3id.org/linkml/Nodeidentifier"^^xsd:anyURI ;
+    linkml:description "A URI, CURIE or BNODE that represents a node in a model." ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/ns/shex#nonLiteral"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/objectidentifier> a linkml:TypeDefinition ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"objectidentifier\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    skos:note "Used for inheritance and type checking" ;
+    linkml:base "ElementIdentifier" ;
+    linkml:definition_uri "https://w3id.org/linkml/Objectidentifier"^^xsd:anyURI ;
+    linkml:description "A URI or CURIE that represents an object in the model." ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/ns/shex#iri"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/sampling_interval_source> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/sampling_interval_source"^^xsd:anyURI ;
+    linkml:description "Where the interval came from while gap register" ;
+    linkml:range <https://w3id.org/edo/terms/string> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/sampling_interval_source"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/sparqlpath> a linkml:TypeDefinition ;
+    dcterms:conformsTo "https://www.w3.org/TR/sparql11-query/#propertypaths" ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"sparqlpath\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "str" ;
+    linkml:definition_uri "https://w3id.org/linkml/Sparqlpath"^^xsd:anyURI ;
+    linkml:description "A string encoding a SPARQL Property Path. The value of the string MUST conform to SPARQL syntax and SHOULD dereference to zero or more valid objects within the current instance document when encoded as RDF." ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#string"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/time> a linkml:TypeDefinition ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"time\".",
+        "URI is dateTime because OWL reasoners do not work with straight date or time" ;
+    skos:exactMatch "schema:Time"^^xsd:anyURI ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "XSDTime" ;
+    linkml:definition_uri "https://w3id.org/linkml/Time"^^xsd:anyURI ;
+    linkml:description "A time object represents a (local) time of day, independent of any particular day" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#time"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/uri> a linkml:TypeDefinition ;
+    dcterms:conformsTo "https://www.ietf.org/rfc/rfc3987.txt" ;
+    skos:closeMatch "schema:URL"^^xsd:anyURI ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"uri\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    skos:note "in RDF serializations a slot with range of uri is treated as a literal or type xsd:anyURI unless it is an identifier or a reference to an identifier, in which case it is translated directly to a node" ;
+    linkml:base "URI" ;
+    linkml:definition_uri "https://w3id.org/linkml/Uri"^^xsd:anyURI ;
+    linkml:description "a complete URI" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#anyURI"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/CertificationEnum> skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/CertificationEnum"^^xsd:anyURI ;
+    linkml:description "maDMP certified-with CV." ;
+    linkml:permissible_values <https://w3id.org/edo/terms/coretrustseal>,
+        <https://w3id.org/edo/terms/din31644>,
+        <https://w3id.org/edo/terms/dini-zertifikat>,
+        <https://w3id.org/edo/terms/dsa>,
+        <https://w3id.org/edo/terms/iso16363>,
+        <https://w3id.org/edo/terms/iso16919>,
+        <https://w3id.org/edo/terms/trac>,
+        <https://w3id.org/edo/terms/wds> .
+
+<https://w3id.org/edo/terms/ContributorTypeEnum> skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/ContributorTypeEnum"^^xsd:anyURI ;
+    linkml:description "RDA maDMP contributor-type CV (DataCite contributor types) — CF1-006 decision 2026-11-19." ;
+    linkml:permissible_values <https://w3id.org/edo/terms/Contact%20Person>,
+        <https://w3id.org/edo/terms/Data%20Collector>,
+        <https://w3id.org/edo/terms/Data%20Curator>,
+        <https://w3id.org/edo/terms/Data%20Manager>,
+        <https://w3id.org/edo/terms/Distributor>,
+        <https://w3id.org/edo/terms/Editor>,
+        <https://w3id.org/edo/terms/Hosting%20Institution>,
+        <https://w3id.org/edo/terms/Other>,
+        <https://w3id.org/edo/terms/Producer>,
+        <https://w3id.org/edo/terms/Project%20Leader>,
+        <https://w3id.org/edo/terms/Project%20Manager>,
+        <https://w3id.org/edo/terms/Project%20Member>,
+        <https://w3id.org/edo/terms/Related%20Person>,
+        <https://w3id.org/edo/terms/Research%20Group>,
+        <https://w3id.org/edo/terms/Researcher>,
+        <https://w3id.org/edo/terms/Rights%20Holder>,
+        <https://w3id.org/edo/terms/Sponsor>,
+        <https://w3id.org/edo/terms/Supervisor>,
+        <https://w3id.org/edo/terms/Work%20Package%20Leader> .
+
+<https://w3id.org/edo/terms/DataAccessEnum> skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/DataAccessEnum"^^xsd:anyURI ;
+    linkml:description "maDMP data-access CV." ;
+    linkml:permissible_values <https://w3id.org/edo/terms/closed>,
+        <https://w3id.org/edo/terms/open>,
+        <https://w3id.org/edo/terms/shared> .
+
+<https://w3id.org/edo/terms/access_url> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/ns/dcat#accessURL"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/access_url"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Distribution> ;
+    linkml:owner <https://w3id.org/edo/terms/Distribution> ;
+    linkml:range <https://w3id.org/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/access_url"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/accuracy> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/accuracy"^^xsd:anyURI ;
+    linkml:description "Free text in v0.2 (\"±0.3 K @ 25 °C\"); structured form decided with the CF2 transformations." ;
+    linkml:domain_of <https://w3id.org/edo/terms/MeasuredProperty> ;
+    linkml:owner <https://w3id.org/edo/terms/MeasuredProperty> ;
+    linkml:range <https://w3id.org/edo/terms/string> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/accuracy"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/agent> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/ns/prov#agent"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/agent"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Contribution> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://w3id.org/edo/terms/Contribution> ;
+    linkml:range <https://w3id.org/edo/terms/Person> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/agent"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/aggregation_type> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/aggregation_type"^^xsd:anyURI ;
+    linkml:description "SMS CV aggregation-type URI (e.g. smscv:aggregationtypes/1/)." ;
+    linkml:domain_of <https://w3id.org/edo/terms/MeasuredProperty> ;
+    linkml:owner <https://w3id.org/edo/terms/MeasuredProperty> ;
+    linkml:range <https://w3id.org/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/aggregation_type"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/certified_with> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/certified_with"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Distribution> ;
+    linkml:multivalued true ;
+    linkml:owner <https://w3id.org/edo/terms/Distribution> ;
+    linkml:range <https://w3id.org/edo/terms/CertificationEnum> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/certified_with"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/column_datatype> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/ns/csvw#datatype"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/column_datatype"^^xsd:anyURI ;
+    linkml:description """CSV/OEMetadata datatype code (e.g. bigint, timestamp, float), kept as a literal until OEMetadata types are normalised to URI datatypes.
+""" ;
+    linkml:domain_of <https://w3id.org/edo/terms/Column> ;
+    linkml:owner <https://w3id.org/edo/terms/Column> ;
+    linkml:range <https://w3id.org/edo/terms/string> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/column_datatype"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/column_description> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/description"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/column_description"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Column> ;
+    linkml:owner <https://w3id.org/edo/terms/Column> ;
+    linkml:range <https://w3id.org/edo/terms/string> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/column_description"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/column_name> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/ns/csvw#name"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/column_name"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Column> ;
+    linkml:owner <https://w3id.org/edo/terms/Column> ;
+    linkml:range <https://w3id.org/edo/terms/string> ;
+    linkml:required true ;
+    linkml:slot_uri "https://w3id.org/edo/terms/column_name"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/column_unit> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "https://w3id.org/edo/terms/unit"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/column_unit"^^xsd:anyURI ;
+    linkml:description """Same predicate as MeasuredProperty.unit but string-typed: OEMetadata v2 carries unit codes ("KW"), not URIs.
+""" ;
+    linkml:domain_of <https://w3id.org/edo/terms/Column> ;
+    linkml:owner <https://w3id.org/edo/terms/Column> ;
+    linkml:range <https://w3id.org/edo/terms/string> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/column_unit"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/compartment> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "https://sms-cv.helmholtz.cloud/sms/cv/api/v1/compartment"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/compartment"^^xsd:anyURI ;
+    linkml:description "SMS CV compartment URI (e.g. smscv:compartments/1/). Mapping reconciled in CF2-004 with the realisation in CF2-003 (trip.py, S14)." ;
+    linkml:domain_of <https://w3id.org/edo/terms/MeasuredProperty> ;
+    linkml:owner <https://w3id.org/edo/terms/MeasuredProperty> ;
+    linkml:range <https://w3id.org/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/compartment"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/currency> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/currency"^^xsd:anyURI ;
+    linkml:description "ISO 4217 currency code." ;
+    linkml:domain_of <https://w3id.org/edo/terms/Cost> ;
+    linkml:owner <https://w3id.org/edo/terms/Cost> ;
+    linkml:range <https://w3id.org/edo/terms/string> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/currency"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/data_access> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/data_access"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Distribution> ;
+    linkml:owner <https://w3id.org/edo/terms/Distribution> ;
+    linkml:range <https://w3id.org/edo/terms/DataAccessEnum> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/data_access"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/dataset_type> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/type"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/dataset_type"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Dataset> ;
+    linkml:owner <https://w3id.org/edo/terms/Dataset> ;
+    linkml:range <https://w3id.org/edo/terms/string> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/dataset_type"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/dmp_id> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/dmp_id"^^xsd:anyURI ;
+    linkml:description "Deterministically minted `urn:uuid` (uuid5, seed `rdmo:project:<pk>`)." ;
+    linkml:domain_of <https://w3id.org/edo/terms/Project> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://w3id.org/edo/terms/Project> ;
+    linkml:range <https://w3id.org/edo/terms/Identifier> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/dmp_id"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/format> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/ns/dcat#format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/format"^^xsd:anyURI ;
+    linkml:description "Reconciled in CF2-004: IANA media type as IRI (http://purl.org/NET/mediatypes/<type>), matching the realisation in CF2-003 (trip.py, P34). RDMO free text is translated into these IRIs by the transformation." ;
+    linkml:domain_of <https://w3id.org/edo/terms/Distribution> ;
+    linkml:multivalued true ;
+    linkml:owner <https://w3id.org/edo/terms/Distribution> ;
+    linkml:range <https://w3id.org/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/format"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/funder> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/funder"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Funding> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://w3id.org/edo/terms/Funding> ;
+    linkml:range <https://w3id.org/edo/terms/Funder> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/funder"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/funding_status> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/funding_status"^^xsd:anyURI ;
+    linkml:description "maDMP funding-status CV (planned / applied / granted / rejected)." ;
+    linkml:domain_of <https://w3id.org/edo/terms/Funding> ;
+    linkml:owner <https://w3id.org/edo/terms/Funding> ;
+    linkml:range <https://w3id.org/edo/terms/string> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/funding_status"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/grant_id> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/grant_id"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Funding> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:multivalued true ;
+    linkml:owner <https://w3id.org/edo/terms/Funding> ;
+    linkml:range <https://w3id.org/edo/terms/Identifier> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/grant_id"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/has_column> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "https://w3id.org/edo/terms/hasColumn"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/has_column"^^xsd:anyURI ;
+    linkml:description "Data-file columns of a dataset, published by the data-file side (C rules, patterns.md)." ;
+    linkml:domain_of <https://w3id.org/edo/terms/Dataset> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:multivalued true ;
+    linkml:owner <https://w3id.org/edo/terms/Dataset> ;
+    linkml:range <https://w3id.org/edo/terms/Column> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/has_column"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/has_contact> a linkml:SlotDefinition ;
+    skos:altLabel "contact" ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/has_contact"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Project> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://w3id.org/edo/terms/Project> ;
+    linkml:range <https://w3id.org/edo/terms/Person> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/has_contact"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/has_contribution> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/has_contribution"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Project> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:multivalued true ;
+    linkml:owner <https://w3id.org/edo/terms/Project> ;
+    linkml:range <https://w3id.org/edo/terms/Contribution> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/has_contribution"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/has_cost> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/has_cost"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Project> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:multivalued true ;
+    linkml:owner <https://w3id.org/edo/terms/Project> ;
+    linkml:range <https://w3id.org/edo/terms/Cost> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/has_cost"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/has_dataset> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/ns/dcat#dataset"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/has_dataset"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Project> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:multivalued true ;
+    linkml:owner <https://w3id.org/edo/terms/Project> ;
+    linkml:range <https://w3id.org/edo/terms/Dataset> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/has_dataset"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/has_distribution> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/ns/dcat#distribution"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/has_distribution"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Dataset> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:multivalued true ;
+    linkml:owner <https://w3id.org/edo/terms/Dataset> ;
+    linkml:range <https://w3id.org/edo/terms/Distribution> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/has_distribution"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/has_funding> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "https://w3id.org/edo/terms/hasFunding"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/has_funding"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Project> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:multivalued true ;
+    linkml:owner <https://w3id.org/edo/terms/Project> ;
+    linkml:range <https://w3id.org/edo/terms/Funding> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/has_funding"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/has_sampling_plan> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/has_sampling_plan"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/MeasurementSeries> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://w3id.org/edo/terms/MeasurementSeries> ;
+    linkml:range <https://w3id.org/edo/terms/SamplingPlan> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/has_sampling_plan"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/hosted_by> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/hosted_by"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Distribution> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://w3id.org/edo/terms/Distribution> ;
+    linkml:range <https://w3id.org/edo/terms/Host> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/hosted_by"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/identifier_type> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/type"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/identifier_type"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Identifier> ;
+    linkml:owner <https://w3id.org/edo/terms/Identifier> ;
+    linkml:range <https://w3id.org/edo/terms/IdentifierTypeEnum> ;
+    linkml:required true ;
+    linkml:slot_uri "https://w3id.org/edo/terms/identifier_type"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/identifier_value> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/identifier"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/identifier_value"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Identifier> ;
+    linkml:owner <https://w3id.org/edo/terms/Identifier> ;
+    linkml:range <https://w3id.org/edo/terms/string> ;
+    linkml:required true ;
+    linkml:slot_uri "https://w3id.org/edo/terms/identifier_value"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/interval_begin> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/2006/time#hasBeginning"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/interval_begin"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Interval> ;
+    linkml:owner <https://w3id.org/edo/terms/Interval> ;
+    linkml:range <https://w3id.org/edo/terms/date> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/interval_begin"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/interval_end> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/2006/time#hasEnd"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/interval_end"^^xsd:anyURI ;
+    linkml:description "Reconciled in CF2-004: time:hasEnd (not time:hasEnding), matching the realisation in CF2-003 (trip.py) and the SHACL IntervalShape." ;
+    linkml:domain_of <https://w3id.org/edo/terms/Interval> ;
+    linkml:owner <https://w3id.org/edo/terms/Interval> ;
+    linkml:range <https://w3id.org/edo/terms/date> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/interval_end"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/issued> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/issued"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/issued"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Dataset> ;
+    linkml:owner <https://w3id.org/edo/terms/Dataset> ;
+    linkml:range <https://w3id.org/edo/terms/date> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/issued"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/keyword> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/ns/dcat#keyword"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/keyword"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Dataset> ;
+    linkml:multivalued true ;
+    linkml:owner <https://w3id.org/edo/terms/Dataset> ;
+    linkml:range <https://w3id.org/edo/terms/string> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/keyword"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/language> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/language"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/language"^^xsd:anyURI ;
+    linkml:description "BCP-47 / ISO 639-3 code." ;
+    linkml:domain_of <https://w3id.org/edo/terms/Project> ;
+    linkml:owner <https://w3id.org/edo/terms/Project> ;
+    linkml:range <https://w3id.org/edo/terms/string> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/language"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/license> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/license"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Distribution> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://w3id.org/edo/terms/Distribution> ;
+    linkml:range <https://w3id.org/edo/terms/License> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/license"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/license_uri> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/license"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/license_uri"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/License> ;
+    linkml:owner <https://w3id.org/edo/terms/License> ;
+    linkml:range <https://w3id.org/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/license_uri"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/manufacturer> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/manufacturer"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Sensor> ;
+    linkml:owner <https://w3id.org/edo/terms/Sensor> ;
+    linkml:range <https://w3id.org/edo/terms/string> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/manufacturer"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/mbox> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://xmlns.com/foaf/0.1/mbox"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/mbox"^^xsd:anyURI ;
+    linkml:description "Email address of a person (mailto: URI recommended)." ;
+    linkml:domain_of <https://w3id.org/edo/terms/Person> ;
+    linkml:owner <https://w3id.org/edo/terms/Person> ;
+    linkml:range <https://w3id.org/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/mbox"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/measured_quantity> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "https://sms-cv.helmholtz.cloud/sms/cv/api/v1/measuredQuantity"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/measured_quantity"^^xsd:anyURI ;
+    linkml:description "SMS CV measured-quantity URI (e.g. smscv:measuredquantities/4/). Mapping reconciled in CF2-004 with the realisation in CF2-003 (trip.py, S7)." ;
+    linkml:domain_of <https://w3id.org/edo/terms/MeasuredProperty> ;
+    linkml:owner <https://w3id.org/edo/terms/MeasuredProperty> ;
+    linkml:range <https://w3id.org/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/measured_quantity"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/measured_quantity_name> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/title"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/measured_quantity_name"^^xsd:anyURI ;
+    linkml:description "Mapping reconciled in CF2-004 with the realisation in CF2-003 (trip.py, S8)." ;
+    linkml:domain_of <https://w3id.org/edo/terms/MeasuredProperty> ;
+    linkml:owner <https://w3id.org/edo/terms/MeasuredProperty> ;
+    linkml:range <https://w3id.org/edo/terms/string> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/measured_quantity_name"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/measuring_range_max> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/measuring_range_max"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/MeasuredProperty> ;
+    linkml:owner <https://w3id.org/edo/terms/MeasuredProperty> ;
+    linkml:range <https://w3id.org/edo/terms/decimal> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/measuring_range_max"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/measuring_range_min> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/measuring_range_min"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/MeasuredProperty> ;
+    linkml:owner <https://w3id.org/edo/terms/MeasuredProperty> ;
+    linkml:range <https://w3id.org/edo/terms/decimal> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/measuring_range_min"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/model> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/model"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Sensor> ;
+    linkml:owner <https://w3id.org/edo/terms/Sensor> ;
+    linkml:range <https://w3id.org/edo/terms/string> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/model"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/nullable> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/nullable"^^xsd:anyURI ;
+    linkml:description """edo:nullable — whether the column may carry null values (OEMetadata `schema.fields.nullable`); predicate minted in the EDO vocabulary (edo:nullable, fallback naming in the serialiser).
+""" ;
+    linkml:domain_of <https://w3id.org/edo/terms/Column> ;
+    linkml:owner <https://w3id.org/edo/terms/Column> ;
+    linkml:range <https://w3id.org/edo/terms/boolean> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/nullable"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/personal_data> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/personal_data"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Dataset> ;
+    linkml:owner <https://w3id.org/edo/terms/Dataset> ;
+    linkml:range <https://w3id.org/edo/terms/boolean> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/personal_data"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/pid_system> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/pid_system"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Distribution> ;
+    linkml:multivalued true ;
+    linkml:owner <https://w3id.org/edo/terms/Distribution> ;
+    linkml:range <https://w3id.org/edo/terms/IdentifierTypeEnum> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/pid_system"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/preservation_statement> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/preservation_statement"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Dataset> ;
+    linkml:owner <https://w3id.org/edo/terms/Dataset> ;
+    linkml:range <https://w3id.org/edo/terms/string> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/preservation_statement"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/quality_assurance> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/quality_assurance"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Dataset> ;
+    linkml:multivalued true ;
+    linkml:owner <https://w3id.org/edo/terms/Dataset> ;
+    linkml:range <https://w3id.org/edo/terms/string> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/quality_assurance"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/realized_as> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/realized_as"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Dataset> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://w3id.org/edo/terms/Dataset> ;
+    linkml:range <https://w3id.org/edo/terms/MeasurementSeries> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/realized_as"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/resolution> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/resolution"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/MeasuredProperty> ;
+    linkml:owner <https://w3id.org/edo/terms/MeasuredProperty> ;
+    linkml:range <https://w3id.org/edo/terms/decimal> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/resolution"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/role> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/type"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/role"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Contribution> ;
+    linkml:owner <https://w3id.org/edo/terms/Contribution> ;
+    linkml:range <https://w3id.org/edo/terms/ContributorTypeEnum> ;
+    linkml:required true ;
+    linkml:slot_uri "https://w3id.org/edo/terms/role"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/sampling_interval> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/sampling_interval"^^xsd:anyURI ;
+    linkml:description "ISO 8601 duration, e.g. \"PT15M\"." ;
+    linkml:domain_of <https://w3id.org/edo/terms/SamplingPlan> ;
+    linkml:owner <https://w3id.org/edo/terms/SamplingPlan> ;
+    linkml:pattern "^(-)?P(?=.)(\\d+Y)?(\\d+M)?(\\d+W)?(\\d+D)?(T(?=.)(\\d+H)?(\\d+M)?(\\d+(\\.\\d+)?S)?)?$" ;
+    linkml:range <https://w3id.org/edo/terms/string> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/sampling_interval"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/sensitive_data> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/sensitive_data"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Dataset> ;
+    linkml:owner <https://w3id.org/edo/terms/Dataset> ;
+    linkml:range <https://w3id.org/edo/terms/boolean> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/sensitive_data"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/sensor_type> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/type"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/sensor_type"^^xsd:anyURI ;
+    linkml:description "SMS CV equipment type URI (e.g. smscv:equipmenttypes/54/)." ;
+    linkml:domain_of <https://w3id.org/edo/terms/Sensor> ;
+    linkml:owner <https://w3id.org/edo/terms/Sensor> ;
+    linkml:range <https://w3id.org/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/sensor_type"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/unit> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/unit"^^xsd:anyURI ;
+    linkml:description "SMS CV unit URI (e.g. smscv:units/51/)." ;
+    linkml:domain_of <https://w3id.org/edo/terms/MeasuredProperty> ;
+    linkml:owner <https://w3id.org/edo/terms/MeasuredProperty> ;
+    linkml:range <https://w3id.org/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/unit"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/value> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/value"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Cost> ;
+    linkml:owner <https://w3id.org/edo/terms/Cost> ;
+    linkml:range <https://w3id.org/edo/terms/decimal> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/value"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/IdentifierTypeEnum> skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/IdentifierTypeEnum"^^xsd:anyURI ;
+    linkml:description "maDMP identifier-type CV; same value set as the maDMP schema." ;
+    linkml:permissible_values <https://w3id.org/edo/terms/ark>,
+        <https://w3id.org/edo/terms/doi>,
+        <https://w3id.org/edo/terms/fundref>,
+        <https://w3id.org/edo/terms/handle>,
+        <https://w3id.org/edo/terms/other>,
+        <https://w3id.org/edo/terms/purl>,
+        <https://w3id.org/edo/terms/url>,
+        <https://w3id.org/edo/terms/urn> .
+
+<https://w3id.org/edo/terms/description> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/description"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/description"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Dataset>,
+        <https://w3id.org/edo/terms/Project> ;
+    linkml:owner <https://w3id.org/edo/terms/Dataset> ;
+    linkml:range <https://w3id.org/edo/terms/string> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/description"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/interval> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/2006/time#hasInterval"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/interval"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/MeasurementSeries>,
+        <https://w3id.org/edo/terms/Project> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://w3id.org/edo/terms/MeasurementSeries> ;
+    linkml:range <https://w3id.org/edo/terms/Interval> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/interval"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/license_start_date> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/2006/time#hasBeginning"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/license_start_date"^^xsd:anyURI ;
+    linkml:description "Reconciled in CF2-004: license start date maps to time:hasBeginning, matching the realisation in CF2-003 (trip.py, P39/P42)." ;
+    linkml:domain_of <https://w3id.org/edo/terms/Distribution>,
+        <https://w3id.org/edo/terms/License> ;
+    linkml:owner <https://w3id.org/edo/terms/License> ;
+    linkml:range <https://w3id.org/edo/terms/date> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/license_start_date"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/name> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://xmlns.com/foaf/0.1/name"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/name"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Funder>,
+        <https://w3id.org/edo/terms/Person> ;
+    linkml:owner <https://w3id.org/edo/terms/Funder> ;
+    linkml:range <https://w3id.org/edo/terms/string> ;
+    linkml:required true ;
+    linkml:slot_uri "https://w3id.org/edo/terms/name"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/observes> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/ns/sosa/observes"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/observes"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Dataset>,
+        <https://w3id.org/edo/terms/Sensor> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:multivalued true ;
+    linkml:owner <https://w3id.org/edo/terms/Sensor> ;
+    linkml:range <https://w3id.org/edo/terms/MeasuredProperty> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/observes"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/sampling_media> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "https://sms-cv.helmholtz.cloud/sms/cv/api/v1/samplingMedia"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/sampling_media"^^xsd:anyURI ;
+    linkml:description "SMS CV sampling-media URI (e.g. smscv:samplingmedia/9/). Mapping reconciled in CF2-004 with the realisation in CF2-003 (trip.py, S13)." ;
+    linkml:domain_of <https://w3id.org/edo/terms/MeasuredProperty>,
+        <https://w3id.org/edo/terms/SamplingPlan> ;
+    linkml:owner <https://w3id.org/edo/terms/SamplingPlan> ;
+    linkml:range <https://w3id.org/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/sampling_media"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/url> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "https://w3id.org/edo/terms/url"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/url"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Host> ;
+    linkml:owner <https://w3id.org/edo/terms/Host> ;
+    linkml:range <https://w3id.org/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/url"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/was_generated_by> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/ns/prov#wasGeneratedBy"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/was_generated_by"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Dataset>,
+        <https://w3id.org/edo/terms/MeasurementSeries> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://w3id.org/edo/terms/MeasurementSeries> ;
+    linkml:range <https://w3id.org/edo/terms/Sensor> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/was_generated_by"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/boolean> a linkml:TypeDefinition ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"boolean\"." ;
+    skos:exactMatch "schema:Boolean"^^xsd:anyURI ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "Bool" ;
+    linkml:definition_uri "https://w3id.org/linkml/Boolean"^^xsd:anyURI ;
+    linkml:description "A binary (true or false) value" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "bool" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#boolean"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/Funder> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "edo:Funder"^^xsd:anyURI ;
+    linkml:class_uri "https://w3id.org/edo/terms/Funder"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/Funder"^^xsd:anyURI ;
+    linkml:description "Funding organisation (e.g. Helmholtz Metadata Collaboration); fed by maDMP `dmp/funding/funder`." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://w3id.org/edo/terms/identifier>,
+        <https://w3id.org/edo/terms/name> .
+
+<https://w3id.org/edo/terms/Host> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "edo:Host"^^xsd:anyURI ;
+    linkml:class_uri "https://w3id.org/edo/terms/Host"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/Host"^^xsd:anyURI ;
+    linkml:description "Repository/storage hosting a distribution." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://w3id.org/edo/terms/title>,
+        <https://w3id.org/edo/terms/url> .
+
+<https://w3id.org/edo/terms/date> a linkml:TypeDefinition ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"date\".",
+        "URI is dateTime because OWL reasoners don't work with straight date or time" ;
+    skos:exactMatch "schema:Date"^^xsd:anyURI ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "XSDDate" ;
+    linkml:definition_uri "https://w3id.org/linkml/Date"^^xsd:anyURI ;
+    linkml:description "a date (year, month and day) in an idealized calendar" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#date"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/decimal> a linkml:TypeDefinition ;
+    skos:broadMatch "schema:Number"^^xsd:anyURI ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"decimal\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "Decimal" ;
+    linkml:definition_uri "https://w3id.org/linkml/Decimal"^^xsd:anyURI ;
+    linkml:description "A real number with arbitrary precision that conforms to the xsd:decimal specification" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#decimal"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/identifier> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/identifier"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Dataset>,
+        <https://w3id.org/edo/terms/Funder>,
+        <https://w3id.org/edo/terms/Person>,
+        <https://w3id.org/edo/terms/Sensor> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://w3id.org/edo/terms/Sensor> ;
+    linkml:range <https://w3id.org/edo/terms/Identifier> ;
+    linkml:slot_uri "https://w3id.org/edo/terms/identifier"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/Contribution> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "edo:Contribution"^^xsd:anyURI,
+        "prov:Attribution"^^xsd:anyURI ;
+    linkml:class_uri "https://w3id.org/edo/terms/Contribution"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/Contribution"^^xsd:anyURI ;
+    linkml:description "Person + role (RDA maDMP contributor-type CV; free-text role_template translation happens in CF2-003)." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://w3id.org/edo/terms/agent>,
+        <https://w3id.org/edo/terms/role> .
+
+<https://w3id.org/edo/terms/Interval> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "time:Interval"^^xsd:anyURI ;
+    linkml:class_uri "http://www.w3.org/2006/time#Interval"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/Interval"^^xsd:anyURI ;
+    linkml:description "Closed date interval (project timeframe, measurement-series timeframe)." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://w3id.org/edo/terms/interval_begin>,
+        <https://w3id.org/edo/terms/interval_end> .
+
+<https://w3id.org/edo/terms/License> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "dcterms:LicenseDocument"^^xsd:anyURI ;
+    linkml:class_uri "http://purl.org/dc/terms/LicenseDocument"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/License"^^xsd:anyURI ;
+    linkml:description "License URI + start date (license_start_date from RDMO data_publication_date)." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://w3id.org/edo/terms/license_start_date>,
+        <https://w3id.org/edo/terms/license_uri> .
+
+<https://w3id.org/edo/terms/SamplingPlan> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "edo:SamplingPlan"^^xsd:anyURI ;
+    linkml:class_uri "https://w3id.org/edo/terms/SamplingPlan"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/SamplingPlan"^^xsd:anyURI ;
+    linkml:description "How the series is sampled (EDO-specific)." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://w3id.org/edo/terms/sampling_interval>,
+        <https://w3id.org/edo/terms/sampling_media> .
+
+<https://w3id.org/edo/terms/Cost> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "edo:Cost"^^xsd:anyURI ;
+    linkml:class_uri "https://w3id.org/edo/terms/Cost"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/Cost"^^xsd:anyURI ;
+    linkml:description "Cost entry; values come from RDMO `project/costs/**` (gap register" ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://w3id.org/edo/terms/currency>,
+        <https://w3id.org/edo/terms/title>,
+        <https://w3id.org/edo/terms/value> .
+
+<https://w3id.org/edo/terms/Person> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "foaf:Person"^^xsd:anyURI ;
+    linkml:class_uri "http://xmlns.com/foaf/0.1/Person"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/Person"^^xsd:anyURI ;
+    linkml:description "A person; contact or contributor agent." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://w3id.org/edo/terms/identifier>,
+        <https://w3id.org/edo/terms/mbox>,
+        <https://w3id.org/edo/terms/name> .
+
+<https://w3id.org/edo/terms/Funding> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "edo:Funding"^^xsd:anyURI ;
+    linkml:class_uri "https://w3id.org/edo/terms/Funding"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/Funding"^^xsd:anyURI ;
+    linkml:description "Funding relation of the project (funder + optional grant identifiers + status); fed by maDMP `dmp/funding`." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://w3id.org/edo/terms/funder>,
+        <https://w3id.org/edo/terms/funding_status>,
+        <https://w3id.org/edo/terms/grant_id> .
+
+<https://w3id.org/edo/terms/Identifier> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "edo:Identifier"^^xsd:anyURI ;
+    linkml:class_uri "https://w3id.org/edo/terms/Identifier"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/Identifier"^^xsd:anyURI ;
+    linkml:description "Typed identifier (dmp_id, dataset_id, sensor PID)." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://w3id.org/edo/terms/identifier_type>,
+        <https://w3id.org/edo/terms/identifier_value> .
+
+<https://w3id.org/edo/terms/title> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/title"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/title"^^xsd:anyURI ;
+    linkml:domain_of <https://w3id.org/edo/terms/Cost>,
+        <https://w3id.org/edo/terms/Dataset>,
+        <https://w3id.org/edo/terms/Distribution>,
+        <https://w3id.org/edo/terms/Host>,
+        <https://w3id.org/edo/terms/MeasurementSeries>,
+        <https://w3id.org/edo/terms/Project>,
+        <https://w3id.org/edo/terms/Sensor> ;
+    linkml:owner <https://w3id.org/edo/terms/MeasurementSeries> ;
+    linkml:range <https://w3id.org/edo/terms/string> ;
+    linkml:required true ;
+    linkml:slot_uri "https://w3id.org/edo/terms/title"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/MeasurementSeries> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "edo:MeasurementSeries"^^xsd:anyURI,
+        "sosa:Observation"^^xsd:anyURI ;
+    linkml:class_uri "https://w3id.org/edo/terms/MeasurementSeries"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/MeasurementSeries"^^xsd:anyURI ;
+    linkml:description "The concrete series realized as a dataset (EDO-specific). Sampling interval and timeframe currently have no machine-readable source (gap register" ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://w3id.org/edo/terms/has_sampling_plan>,
+        <https://w3id.org/edo/terms/interval>,
+        <https://w3id.org/edo/terms/title>,
+        <https://w3id.org/edo/terms/was_generated_by> .
+
+<https://w3id.org/edo/terms/Column> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "csvw:Column"^^xsd:anyURI ;
+    linkml:class_uri "http://www.w3.org/ns/csvw#Column"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/Column"^^xsd:anyURI ;
+    linkml:description """Column of a data-file dataset, published by the data-file side at publish time (UPL-004 Stage 2, decision A: the publisher owns the column structure; first source: OEMetadata datapackage `schema.fields`). Linked via `has_column` (edo:hasColumn); the column attributes reuse the W3C CSV on the Web (CSVW) vocabulary.
+""" ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://w3id.org/edo/terms/column_datatype>,
+        <https://w3id.org/edo/terms/column_description>,
+        <https://w3id.org/edo/terms/column_name>,
+        <https://w3id.org/edo/terms/column_unit>,
+        <https://w3id.org/edo/terms/nullable> .
+
+<https://w3id.org/edo/terms/uriorcurie> a linkml:TypeDefinition ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"uriorcurie\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "URIorCURIE" ;
+    linkml:definition_uri "https://w3id.org/linkml/Uriorcurie"^^xsd:anyURI ;
+    linkml:description "a URI or a CURIE" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#anyURI"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/Sensor> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "sosa:Sensor"^^xsd:anyURI ;
+    linkml:class_uri "http://www.w3.org/ns/sosa/Sensor"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/Sensor"^^xsd:anyURI ;
+    linkml:description "Instrument, fed by the SMS device record." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://w3id.org/edo/terms/identifier>,
+        <https://w3id.org/edo/terms/manufacturer>,
+        <https://w3id.org/edo/terms/model>,
+        <https://w3id.org/edo/terms/observes>,
+        <https://w3id.org/edo/terms/sensor_type>,
+        <https://w3id.org/edo/terms/title> .
+
+<https://w3id.org/edo/terms/Distribution> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "dcat:Distribution"^^xsd:anyURI ;
+    linkml:class_uri "http://www.w3.org/ns/dcat#Distribution"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/Distribution"^^xsd:anyURI ;
+    linkml:description "Storage during / preservation after the project (two per dataset)." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://w3id.org/edo/terms/access_url>,
+        <https://w3id.org/edo/terms/certified_with>,
+        <https://w3id.org/edo/terms/data_access>,
+        <https://w3id.org/edo/terms/format>,
+        <https://w3id.org/edo/terms/hosted_by>,
+        <https://w3id.org/edo/terms/license>,
+        <https://w3id.org/edo/terms/license_start_date>,
+        <https://w3id.org/edo/terms/pid_system>,
+        <https://w3id.org/edo/terms/title> .
+
+<https://w3id.org/edo/terms/Project> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "edo:Project"^^xsd:anyURI,
+        "prov:Entity"^^xsd:anyURI ;
+    linkml:class_uri "https://w3id.org/edo/terms/Project"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/Project"^^xsd:anyURI ;
+    linkml:description "EDO project level, fed by maDMP `dmp` + `dmp/project`." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://w3id.org/edo/terms/description>,
+        <https://w3id.org/edo/terms/dmp_id>,
+        <https://w3id.org/edo/terms/has_contact>,
+        <https://w3id.org/edo/terms/has_contribution>,
+        <https://w3id.org/edo/terms/has_cost>,
+        <https://w3id.org/edo/terms/has_dataset>,
+        <https://w3id.org/edo/terms/has_funding>,
+        <https://w3id.org/edo/terms/interval>,
+        <https://w3id.org/edo/terms/language>,
+        <https://w3id.org/edo/terms/title> .
+
+<https://w3id.org/edo/terms/MeasuredProperty> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "sosa:ObservableProperty"^^xsd:anyURI ;
+    linkml:class_uri "http://www.w3.org/ns/sosa/ObservableProperty"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/MeasuredProperty"^^xsd:anyURI ;
+    linkml:description "Measured quantity of a sensor, fed by the SMS device property. CV URIs are reused verbatim from the SMS CV." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://w3id.org/edo/terms/accuracy>,
+        <https://w3id.org/edo/terms/aggregation_type>,
+        <https://w3id.org/edo/terms/compartment>,
+        <https://w3id.org/edo/terms/measured_quantity>,
+        <https://w3id.org/edo/terms/measured_quantity_name>,
+        <https://w3id.org/edo/terms/measuring_range_max>,
+        <https://w3id.org/edo/terms/measuring_range_min>,
+        <https://w3id.org/edo/terms/resolution>,
+        <https://w3id.org/edo/terms/sampling_media>,
+        <https://w3id.org/edo/terms/unit> .
+
+<https://w3id.org/edo/terms/string> a linkml:TypeDefinition ;
+    skos:editorialNote "In RDF serializations, a slot with range of string is treated as a literal or type xsd:string. If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"string\"." ;
+    skos:exactMatch "schema:Text"^^xsd:anyURI ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "str" ;
+    linkml:definition_uri "https://w3id.org/linkml/String"^^xsd:anyURI ;
+    linkml:description "A character string" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#string"^^xsd:anyURI .
+
+<https://w3id.org/edo/terms/Dataset> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "dcat:Dataset"^^xsd:anyURI ;
+    linkml:class_uri "http://www.w3.org/ns/dcat#Dataset"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/edo/terms/Dataset"^^xsd:anyURI ;
+    linkml:description "EDO dataset level, fed by maDMP `dmp/dataset`." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://w3id.org/edo/terms/dataset_type>,
+        <https://w3id.org/edo/terms/description>,
+        <https://w3id.org/edo/terms/has_column>,
+        <https://w3id.org/edo/terms/has_distribution>,
+        <https://w3id.org/edo/terms/identifier>,
+        <https://w3id.org/edo/terms/issued>,
+        <https://w3id.org/edo/terms/keyword>,
+        <https://w3id.org/edo/terms/observes>,
+        <https://w3id.org/edo/terms/personal_data>,
+        <https://w3id.org/edo/terms/preservation_statement>,
+        <https://w3id.org/edo/terms/quality_assurance>,
+        <https://w3id.org/edo/terms/realized_as>,
+        <https://w3id.org/edo/terms/sensitive_data>,
+        <https://w3id.org/edo/terms/title>,
+        <https://w3id.org/edo/terms/was_generated_by> .
+

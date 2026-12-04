@@ -31,6 +31,24 @@ transformation groundwork.
   (transformer spec, consolidated from the v2dmp iterations), `Makefile`
   (linkml-map run), and sample metadata/outputs.
 
+## `regimo.ttl` — the RDF form of the interlingua
+
+`regimo.ttl` (repository root) is `Models/regimo-schema.yaml` — the regimo
+interlingua — serialised as RDF/Turtle via the LinkML RDF generator. It is
+the artefact the runtime mounts make real: socket-ux mounts this repository
+(`ONTOLOGY_PATH=/app/ontology/regimo.ttl`) and derives its `ontology_uri`
+message header from it, so "ontology-aware socket" is literally true.
+
+Regenerate after editing `Models/regimo-schema.yaml` (deterministic for a
+given schema + linkml version; the embedded `linkml:generation_date`
+changes per run):
+
+    python schema/ontology/Translation-Bindings/generate_regimo_ttl.py
+
+(linkml must be importable, e.g. from an environment with the
+fuseki-proto tool's `agnostic` extra.) The script self-checks that the
+output parses as Turtle before exiting 0.
+
 ## Pipeline (RDA standard → LinkML model)
 
 1. `Structures/maDMP-schema-1.2.json` (RDA source)
