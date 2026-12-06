@@ -4,6 +4,53 @@ Semantic source of truth for the EDO data models: the RDA maDMP 1.2 standard,
 the EDO working subset derived from it, and the Pigeon (RDMO project values)
 transformation groundwork.
 
+## Domain layering: sources → RDMO → maDMP → regimo
+
+EDO assumes **many sources, one interlingua**. Every source is a questionary
+— a set of questions/attributes captured in RDMO — and every such set is
+transformable into the **standard RDMO domain**. From there the canonical
+chain is fixed:
+
+    questionary (RDMO questions/attributes)
+        → RDMO standard domain
+        → maDMP (RDA DMP standard)
+        → regimo (the EDO interlingua)
+
+Layer by layer:
+
+1. **Source layer** — the questionaries (e.g. Pigeon, SMS, spreadsheet
+   columns). Each one's question/attribute set is expressed in RDMO terms,
+   so the standard RDMO domain is the pivot every source normalises to.
+2. **RDMO standard domain** — RDMO's own domain model (questions,
+   attributes, option sets). Anything a questionary can ask has a home
+   here.
+3. **maDMP** — the RDA maDMP 1.2 exchange standard (`Models/`
+   `maDMP-model-1.2.yaml`, EDO subset `madmp-edo.yaml`).
+4. **regimo** — the interlingua (`Models/regimo-schema.yaml`, serialised as
+   `regimo.ttl`). All DMPs converge here; downstream sockets/consumers only
+   ever see regimo.
+
+This layering drives the **schema folder restructuration**. Target state:
+
+```
+schema/
+  ontology/          # interlingua + standards (regimo, maDMP) — this folder
+  domains/rdmo/      # the standard RDMO domain schema (the pivot layer)
+  sources/<source>/  # one folder per source questionary, RDMO-domain form
+  transformations/   # linkml-map specs chaining layer → layer
+```
+
+Current state (documented shortcuts, to be re-routed as the chain matures):
+the transformation specs live under `schema/transformations/<source>__to__<target>/`
+with per-transformation source schemas (e.g.
+`sms__to__regimo/sms-source-schema.yaml`), and several sources map
+**directly** to regimo (`sms__to__regimo`, `columns__to__regimo`,
+`dmp__to__regimo`) instead of going through RDMO → maDMP. These direct maps
+stay valid until each source is lifted into the RDMO domain and re-routed
+through the chain above. The `PreviewTransformationScreen` (rdmo-questionary
+TUI) is the tool for reviewing any of these maps side-by-side: source schema
+left, target schema right, the spec's derivation steps below.
+
 ## Contents
 
 * `Models/`
