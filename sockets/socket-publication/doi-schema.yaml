@@ -1,0 +1,66 @@
+id: https://github.com/EnergyDataOrchestrator/regimo-ontology/sockets/socket-publication/doi
+name: doi-socket-ontology
+title: socket-publication ontology — DOI (DataCite) publication knowledge
+description: >-
+  Source schema of the knowledge the **socket-publication** socket resolves
+  from a DOI knowledge server (DataCite REST behind doi.org) and brings onto
+  the bus. Statements emitted on the bus are expressed in regimo terms
+  (target: schema/target_models/regimo/regimo-schema.yaml in the parent
+  repository); the transformation will be declared as a linkml-map between
+  this schema and the regimo interlingua (FEAT-015 paradigm).
+status: stub   # classes below are the resolved-shape skeleton; extend per slice with verify scripts
+prefixes:
+  linkml: https://w3id.org/linkml/
+  datacite: https://schema.datacite.org/meta/kernel-4.5/
+  doi: https://doi.org/
+  regimo: https://w3id.org/regimo/
+default_prefix: datacite
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  Publication:
+    description: >-
+      A scholarly publication identified by a DOI, as resolved from a DOI
+      knowledge server (DataCite kernel 4.5 shape).
+    slots:
+      - doi
+      - title
+      - publisher
+      - publication_year
+      - resource_type
+      - creators
+
+  Creator:
+    description: A person credited with the publication.
+    slots:
+      - name
+      - orcid
+      - affiliation
+
+slots:
+  doi:
+    range: uri
+    description: A DOI expressed as its resolvable https://doi.org/<doi> URI.
+    identifier: true
+  title:
+    description: The title of the publication.
+  publisher:
+    description: The publisher of record in the DOI metadata.
+  publication_year:
+    range: integer
+    description: Year of publication.
+  resource_type:
+    description: DataCite resourceTypeGeneral (e.g. JournalArticle, Dataset).
+  creators:
+    range: Creator
+    multivalued: true
+    inlined_as_list: true
+  name:
+    description: Name of the person as given by the authority.
+  orcid:
+    range: uri
+    description: ORCID of the person, when the DOI metadata carries one.
+  affiliation:
+    description: Affiliation string(s) of the person.

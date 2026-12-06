@@ -1,0 +1,76 @@
+id: https://github.com/EnergyDataOrchestrator/regimo-ontology/sockets/socket-founder/ror-funder
+name: ror-funder-socket-ontology
+title: socket-founder ontology — ROR funder knowledge
+description: >-
+  Source schema of the funder knowledge the **socket-founder** socket
+  resolves from the ROR REST API (funder records; funding awards when the
+  funder's own services expose them) and brings onto the bus. Statements
+  emitted on the bus are expressed in regimo terms (target:
+  schema/target_models/regimo/regimo-schema.yaml in the parent repository);
+  the transformation will be declared as a linkml-map between this schema and
+  the regimo interlingua (FEAT-015 paradigm). The organization side of ROR
+  lives in the socket-publisher ontology
+  (../socket-publisher/ror-organization-schema.yaml).
+status: stub   # classes below are the resolved-shape skeleton; extend per slice with verify scripts
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ror: https://ror.org/
+  regimo: https://w3id.org/regimo/
+default_prefix: ror
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  Funder:
+    description: A funder as identified by a ROR id.
+    slots:
+      - ror_id
+      - name
+      - aliases
+      - country
+      - website
+      - grant_symbol
+    slot_usage:
+      ror_id:
+        identifier: true
+
+  FundingAward:
+    description: >-
+      A funding award granted by a funder (only when the funder's own
+      services expose award data).
+    slots:
+      - award_number
+      - award_title
+      - funder
+      - recipient
+      - award_year
+    slot_usage:
+      funder:
+        range: Funder
+        inlined: true
+
+slots:
+  ror_id:
+    range: uri
+    description: The ROR id as a resolvable https://ror.org/<id> URI.
+  name:
+    description: Primary name of the funder.
+  aliases:
+    multivalued: true
+  country:
+    description: ISO 3166 country code of the funder.
+  website:
+    range: uri
+  grant_symbol:
+    description: The funder's grant symbol (e.g. DFG, DARA grant numbers).
+  award_number:
+    description: The award/grant number.
+  award_title:
+    description: Title of the funded project, when exposed.
+  funder:
+    range: Funder
+  recipient:
+    description: The funded party (person or organization), when exposed.
+  award_year:
+    range: integer

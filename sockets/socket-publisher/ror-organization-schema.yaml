@@ -1,0 +1,52 @@
+id: https://github.com/EnergyDataOrchestrator/regimo-ontology/sockets/socket-publisher/ror-organization
+name: ror-organization-socket-ontology
+title: socket-publisher ontology — ROR organization knowledge
+description: >-
+  Source schema of the organization knowledge the **socket-publisher** socket
+  resolves from the ROR REST API (organizations behind publishers and
+  contributors) and brings onto the bus. Statements emitted on the bus are
+  expressed in regimo terms (target: schema/target_models/regimo/
+  regimo-schema.yaml in the parent repository); the transformation will be
+  declared as a linkml-map between this schema and the regimo interlingua
+  (FEAT-015 paradigm). The funder side of ROR lives in the socket-founder
+  ontology (../socket-founder/ror-funder-schema.yaml).
+status: stub   # classes below are the resolved-shape skeleton; extend per slice with verify scripts
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ror: https://ror.org/
+  regimo: https://w3id.org/regimo/
+default_prefix: ror
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  Organization:
+    description: An organization as identified by a ROR id.
+    slots:
+      - ror_id
+      - name
+      - aliases
+      - country
+      - website
+      - types
+    slot_usage:
+      ror_id:
+        identifier: true
+
+slots:
+  ror_id:
+    range: uri
+    description: The ROR id as a resolvable https://ror.org/<id> URI.
+  name:
+    description: Primary name of the organization.
+  aliases:
+    multivalued: true
+    description: Alternative names (acronyms, translations).
+  country:
+    description: ISO 3166 country code of the organization.
+  website:
+    range: uri
+  types:
+    multivalued: true
+    description: ROR organization types (Education, Company, Facility, …).

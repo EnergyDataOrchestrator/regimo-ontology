@@ -1,0 +1,53 @@
+id: https://github.com/EnergyDataOrchestrator/regimo-ontology/sockets/socket-instrument/pidinst
+name: pidinst-socket-ontology
+title: socket-instrument ontology — PIDINST instrument knowledge
+description: >-
+  Source schema of the instrument knowledge the **socket-instrument** socket
+  resolves from the PIDINST services (KIT SMS, HZDR B2INST) and brings onto
+  the bus. Statements emitted on the bus are expressed in regimo terms
+  (target: schema/target_models/regimo/regimo-schema.yaml in the parent
+  repository); the transformation will be declared as a linkml-map between
+  this schema and the regimo interlingua (FEAT-015 paradigm).
+status: stub   # classes below are the resolved-shape skeleton; extend per slice with verify scripts
+prefixes:
+  linkml: https://w3id.org/linkml/
+  pidinst: https://www.pidinst.org/
+  regimo: https://w3id.org/regimo/
+default_prefix: pidinst
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  Instrument:
+    description: >-
+      A scientific instrument identified by a PIDINST handle, as resolved
+      from SMS/B2INST.
+    slots:
+      - handle
+      - name
+      - owner
+      - manufacturer
+      - model
+      - location
+      - description
+    slot_usage:
+      handle:
+        identifier: true
+
+slots:
+  handle:
+    range: uri
+    description: The instrument's PIDINST handle as a resolvable URI.
+  name:
+    description: Name of the instrument.
+  owner:
+    description: The operating organization of the instrument.
+  manufacturer:
+    description: Manufacturer of the instrument.
+  model:
+    description: Model designation.
+  location:
+    description: Where the instrument is operated.
+  description:
+    description: Free-text description from the PIDINST record.

@@ -1,0 +1,86 @@
+id: https://github.com/EnergyDataOrchestrator/regimo-ontology/sockets/socket-publisher/orcid
+name: orcid-socket-ontology
+title: socket-publisher ontology — ORCID person and work knowledge
+description: >-
+  Source schema of the knowledge the **socket-publisher** socket resolves
+  from the ORCID public API (persons, employments, works) and brings onto the
+  bus. Statements emitted on the bus are expressed in regimo terms (target:
+  schema/target_models/regimo/regimo-schema.yaml in the parent repository);
+  the transformation will be declared as a linkml-map between this schema and
+  the regimo interlingua (FEAT-015 paradigm).
+status: stub   # classes below are the resolved-shape skeleton; extend per slice with verify scripts
+prefixes:
+  linkml: https://w3id.org/linkml/
+  orcid: https://orcid.org/
+  regimo: https://w3id.org/regimo/
+default_prefix: orcid
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  Person:
+    description: A researcher as identified by ORCID.
+    slots:
+      - orcid
+      - given_names
+      - family_name
+      - employments
+      - works
+    slot_usage:
+      orcid:
+        identifier: true
+
+  Employment:
+    description: An affiliation of the person (ORCID employments section).
+    slots:
+      - organization_name
+      - ror_id
+      - role
+      - start_year
+      - end_year
+
+  Work:
+    description: A work credited to the person (ORCID works section).
+    slots:
+      - title
+      - doi
+      - publication_year
+      - work_type
+
+slots:
+  orcid:
+    range: uri
+    description: The ORCID iD as a resolvable https://orcid.org/<id> URI.
+  given_names:
+    description: Given names as verified by ORCID.
+  family_name:
+    description: Family name as verified by ORCID.
+  employments:
+    range: Employment
+    multivalued: true
+    inlined_as_list: true
+  works:
+    range: Work
+    multivalued: true
+    inlined_as_list: true
+  organization_name:
+    description: Name of the organization as recorded in ORCID.
+  ror_id:
+    range: uri
+    description: ROR id of the organization, when ORCID carries one.
+  role:
+    description: Role at the organization.
+  start_year:
+    range: integer
+  end_year:
+    range: integer
+  title:
+    description: Title of the work.
+  doi:
+    range: uri
+    description: DOI of the work, expressed as its https://doi.org/<doi> URI.
+  publication_year:
+    range: integer
+  work_type:
+    description: ORCID work type (journal-article, dataset, …).
