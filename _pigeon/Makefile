@@ -1,6 +1,6 @@
 # Define paths for clarity and ease of maintenance
 TRANSFORMER_SPEC = Translation-Bindings/pigeon-to-madmp.linkml-map.yaml
-SOURCE_SCHEMA = Model/pigeon-schema.yaml
+SOURCE_SCHEMA = ../../sources/pigeon/pigeon-schema.yaml
 TARGET_SCHEMA = ../Models/maDMP-model-1.2.yaml
 INPUT_DATA = Metadata/project_values_nested.json
 SPEC_SUFFIX := $(shell basename $(basename $(TRANSFORMER_SPEC)) | rev | cut -c 1-3 | rev)

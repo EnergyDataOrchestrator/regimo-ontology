@@ -50,16 +50,21 @@ schema/
   transformations/   # linkml-map specs chaining layer → layer
 ```
 
-Current state (documented shortcuts, to be re-routed as the chain matures):
-the transformation specs live under `schema/transformations/<source>__to__<target>/`
-with per-transformation source schemas (e.g.
-`sms__to__regimo/sms-source-schema.yaml`), and several sources map
-**directly** to regimo (`sms__to__regimo`, `columns__to__regimo`,
-`dmp__to__regimo`) instead of going through RDMO → maDMP. These direct maps
-stay valid until each source is lifted into the RDMO domain and re-routed
-through the chain above. The `PreviewTransformationScreen` (rdmo-questionary
-TUI) is the tool for reviewing any of these maps side-by-side: source schema
-left, target schema right, the spec's derivation steps below.
+Current state (restructured 2026-12-06, doctrine applied): the folder tree
+matches the target layout — `schema/domains/rdmo/` (pivot, schema to be
+authored), `schema/sources/pigeon/` (canonical questionary; variants
+dc-core / kit-open / zenodo / oep are attribute families within the pigeon
+domain), and the chain transformations `pigeon__to__rdmo` (to be authored),
+`pigeon__to__madmp` (to be re-authored declaratively) and
+`madmp__to__regimo` (fully declarative, CF2-004 rules P1–P47). The former
+direct-to-regimo shortcuts (`sms__to__regimo`, `columns__to__regimo`) and
+the driver-entangled `answers__to__madmp` were **removed** — their
+transformation knowledge lived outside linkml/linkml-map (driver assembly,
+engine-level adaptation), which the paradigm forbids; recover them from git
+history and re-express that knowledge inside the maps of the chain. The
+`PreviewTransformationScreen` (rdmo-questionary TUI) is the tool for
+reviewing any of these maps side-by-side: source schema left, target schema
+right, the spec's derivation steps below.
 
 ## Contents
 
@@ -67,8 +72,9 @@ left, target schema right, the spec's derivation steps below.
   * `maDMP-model-1.2.yaml` — full RDA maDMP 1.2 reference model (generated
     from the JSON Schema, see the pipeline below).
   * `madmp-edo.yaml` — **EDO maDMP subset, canonical copy** (single source of
-    truth for the round trip; referenced by
-    `schema/transformations/answers__to__madmp/`). The copy under
+    truth for the round trip; target schema of
+    `schema/transformations/pigeon__to__madmp/`, source schema of
+    `schema/transformations/madmp__to__regimo/`). The copy under
     `infrastructure/fuseki-proto/inputs/linkml/` is legacy.
   * `pigeon-to-madmp-mapping.yaml` — Pigeon (RDMO project values) → maDMP
     design mapping (slot-level `map_to` paths).
@@ -82,11 +88,22 @@ left, target schema right, the spec's derivation steps below.
     (OneOf normalisation, `$defs` flattening, array reification); generates the
     normalised-lifted structure from which `Models/maDMP-model-1.2.yaml` was
     generated.
-* `Docs/` — generated diagrams (`maDMP-model-1.2.puml`) and pipeline notes.
-* `_pigeon/` — CF3-001 groundwork: `Model/pigeon-schema.yaml` (Pigeon source
-  schema), `Translation-Bindings/pigeon-to-madmp.linkml-map.yaml`
-  (transformer spec, consolidated from the v2dmp iterations), `Makefile`
-  (linkml-map run), and sample metadata/outputs.
+* `Docs/` — **promoted to the EDO vault** (`projecting_spaces/EDO/Artefacts/`,
+  2026-12-06): card deliverable fragments (internal-format-spec,
+  linkage-strategy, linkml-diagrams + `.mmd` sources,
+  linkml-modelling-decisions) → `07_Fragments/`; the generated model
+  diagram `maDMP-model-1.2.puml` → `02_Models/`; the exemplified linked
+  instance → `04_Instantiations/`; the pipeline documentation →
+  `03_Methods/maDMP-LinkML-Pipeline.md`; the provenance RO-Crate →
+  `09_ROCrates/05_P05_S05_internal-format-json-schema-crate/`. The folder
+  no longer exists here.
+* `_pigeon/` — CF3-001 groundwork sandbox. The pigeon source schema now
+  lives canonically in `schema/sources/pigeon/pigeon-schema.yaml` and the
+  v2dmp transformer baseline in
+  `schema/transformations/pigeon__to__madmp/legacy-pigeon-to-madmp.linkml-map.yaml`
+  (both moved 2026-12-06, schema restructuration); what remains here is the
+  legacy `Makefile` (linkml-map run, repointed at the new schema location)
+  and sample metadata/outputs.
 
 ## `regimo.ttl` — the RDF form of the interlingua
 

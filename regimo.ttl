@@ -7,36 +7,36 @@
 <https://schema.iai.kit.edu/edo/terms/edo-internal-format-schema> a linkml:SchemaDefinition ;
     dcterms:license "https://creativecommons.org/publicdomain/zero/1.0/" ;
     dcterms:title "EDO Internal Format Schema" ;
-    sh:declare [ sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ;
-            sh:prefix "prov" ],
-        [ sh:namespace "http://www.w3.org/ns/dcat#"^^xsd:anyURI ;
-            sh:prefix "dcat" ],
-        [ sh:namespace "http://www.w3.org/ns/csvw#"^^xsd:anyURI ;
-            sh:prefix "csvw" ],
-        [ sh:namespace "http://www.w3.org/ns/sosa/"^^xsd:anyURI ;
-            sh:prefix "sosa" ],
-        [ sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ;
-            sh:prefix "xsd" ],
+    sh:declare [ sh:namespace "https://w3id.org/linkml/"^^xsd:anyURI ;
+            sh:prefix "linkml" ],
+        [ sh:namespace "https://sms-cv.helmholtz.cloud/sms/cv/api/v1/"^^xsd:anyURI ;
+            sh:prefix "smscv" ],
         [ sh:namespace "https://schema.iai.kit.edu/edo/terms/"^^xsd:anyURI ;
             sh:prefix "edo" ],
         [ sh:namespace "http://www.w3.org/2006/time#"^^xsd:anyURI ;
             sh:prefix "time" ],
+        [ sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ;
+            sh:prefix "prov" ],
+        [ sh:namespace "http://www.w3.org/ns/sosa/"^^xsd:anyURI ;
+            sh:prefix "sosa" ],
         [ sh:namespace "http://www.w3.org/ns/org#"^^xsd:anyURI ;
             sh:prefix "org" ],
-        [ sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ;
-            sh:prefix "skos" ],
-        [ sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ;
-            sh:prefix "dcterms" ],
-        [ sh:namespace "http://xmlns.com/foaf/0.1/"^^xsd:anyURI ;
-            sh:prefix "foaf" ],
+        [ sh:namespace "http://www.w3.org/ns/csvw#"^^xsd:anyURI ;
+            sh:prefix "csvw" ],
         [ sh:namespace "https://schema.org/"^^xsd:anyURI ;
             sh:prefix "sdo" ],
+        [ sh:namespace "http://www.w3.org/ns/dcat#"^^xsd:anyURI ;
+            sh:prefix "dcat" ],
+        [ sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ;
+            sh:prefix "skos" ],
+        [ sh:namespace "http://xmlns.com/foaf/0.1/"^^xsd:anyURI ;
+            sh:prefix "foaf" ],
+        [ sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ;
+            sh:prefix "xsd" ],
         [ sh:namespace "http://purl.org/spar/cito/"^^xsd:anyURI ;
             sh:prefix "cito" ],
-        [ sh:namespace "https://w3id.org/linkml/"^^xsd:anyURI ;
-            sh:prefix "linkml" ],
-        [ sh:namespace "https://sms-cv.helmholtz.cloud/sms/cv/api/v1/"^^xsd:anyURI ;
-            sh:prefix "smscv" ] ;
+        [ sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ;
+            sh:prefix "dcterms" ] ;
     linkml:classes <https://schema.iai.kit.edu/edo/terms/Column>,
         <https://schema.iai.kit.edu/edo/terms/Contribution>,
         <https://schema.iai.kit.edu/edo/terms/Cost>,
@@ -61,14 +61,14 @@
         <https://schema.iai.kit.edu/edo/terms/VocabularyTerm> ;
     linkml:default_prefix "edo" ;
     linkml:default_range <https://schema.iai.kit.edu/edo/terms/string> ;
-    linkml:description """The regimo interlingua (formerly "EDO intermediate format", card CF1-006, spec `Docs/internal-format-spec.md` v0.2): the pivot between the sources (DMP via RDMO, SMS) and the targets (RO-Crate / JSON-LD / RDF-star graph, OEP). JSON-LD-compatible; class and slot `mappings` fix the vocabulary IRIs (decision deferred from CF1-006 §6).
+    linkml:description """The regimo interlingua (formerly "EDO intermediate format", card CF1-006, spec `projecting_spaces/EDO/Artefacts/07_Fragments/internal-format-spec.md` v0.2): the pivot between the sources (DMP via RDMO, SMS) and the targets (RO-Crate / JSON-LD / RDF-star graph, OEP). JSON-LD-compatible; class and slot `mappings` fix the vocabulary IRIs (decision deferred from CF1-006 §6).
 PID-graph alignment (2026-12-04): the node types, PID schemes and edge semantics follow the PID Graph Schema & Metadata Architecture for Energy Research Artefacts (`core/docs/energy_research_pid_graph_schema_metadata_design.md`) — DataCite 4.5+, W3C PROV-O, DCAT-AP. Additive extensions: Software, Publication, Organization, VocabularyTerm, PhysicalSample node types; PID schemes (RAiD, SWHID, IGSN, ORCID, ROR); provenance/version edges (is_derived_from, is_new_version_of, conforms_to, affiliated_with, operated_by). Source-driven classes/slots keep their CF2-00x names.
 """ ;
     linkml:enums <https://schema.iai.kit.edu/edo/terms/CertificationEnum>,
         <https://schema.iai.kit.edu/edo/terms/ContributorTypeEnum>,
         <https://schema.iai.kit.edu/edo/terms/DataAccessEnum>,
         <https://schema.iai.kit.edu/edo/terms/IdentifierTypeEnum> ;
-    linkml:generation_date "2026-12-04T19:13:53"^^xsd:dateTime ;
+    linkml:generation_date "2026-12-06T10:00:28"^^xsd:dateTime ;
     linkml:id "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
     linkml:imports "linkml:types"^^xsd:anyURI ;
     linkml:metamodel_version "1.11.0" ;
@@ -159,8 +159,8 @@ PID-graph alignment (2026-12-04): the node types, PID schemes and edge semantics
         <https://schema.iai.kit.edu/edo/terms/version>,
         <https://schema.iai.kit.edu/edo/terms/was_generated_by> ;
     linkml:source_file "regimo-schema.yaml" ;
-    linkml:source_file_date "2026-12-04T19:13:49"^^xsd:dateTime ;
-    linkml:source_file_size 20204 ;
+    linkml:source_file_date "2026-12-06T10:00:15"^^xsd:dateTime ;
+    linkml:source_file_size 20244 ;
     linkml:types <https://schema.iai.kit.edu/edo/terms/boolean>,
         <https://schema.iai.kit.edu/edo/terms/curie>,
         <https://schema.iai.kit.edu/edo/terms/date>,
