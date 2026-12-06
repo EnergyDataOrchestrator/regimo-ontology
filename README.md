@@ -30,6 +30,16 @@ Layer by layer:
    `regimo.ttl`). All DMPs converge here; downstream sockets/consumers only
    ever see regimo.
 
+**How a transformation is described — and what executes it.** Every
+transformation between two layers is fully described by three declarative
+artefacts: a **LinkML description of the source schema**, a **LinkML
+description of the target schema**, and a **linkml-map
+TransformationSpecification** (`map.linkml-map.yaml`) describing the mapping
+between them. The software realising the transformation is a **generic
+driver**: it is agnostic to the source and target schemas — it reads whatever
+map it is given and needs no code change when a new source, target, or mapping
+is added (see `schema/transformations/README.md`, paradigm FEAT-015).
+
 This layering drives the **schema folder restructuration**. Target state:
 
 ```
